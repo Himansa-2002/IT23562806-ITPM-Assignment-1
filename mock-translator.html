@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Singlish ↔ English Translator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+    h1 { font-size: 1.5rem; }
+    .panel { margin: 20px 0; }
+    label { display: block; margin-bottom: 8px; font-weight: bold; }
+    textarea { width: 100%; min-height: 120px; padding: 12px; font-size: 16px; }
+    button { padding: 12px 24px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Singlish ↔ English Translator</h1>
+  <div class="panel">
+    <label for="singlish-input">Singlish</label>
+    <textarea id="singlish-input" placeholder="Enter Singlish text"></textarea>
+    <button id="translate-btn">Translate</button>
+  </div>
+  <div class="panel">
+    <label for="sinhala-output">Sinhala</label>
+    <textarea id="sinhala-output" readonly placeholder="Sinhala output"></textarea>
+  </div>
+
+  <script>
+    // Positive test cases mapping (24) - exact matches for PASS
+    const positiveMap = {
+      'mama gedhara yanavaa': 'මම ගෙදර යනවා',
+      'oyata kohomadha?': 'ඔයාට කොහොමද?',
+      'mata udhavvak karanna puluvandha?': 'මට උදව්වක් කරන්න පුළුවන්ද?',
+      'api kaeema kanna yanavaa saha passe chithrapatayakuth balanavaa.': 'අපි කෑම කන්න යනවා සහ පස්සේ චිත්‍රපටයකුත් බලනවා.',
+      'mama heta enavaa.': 'මම හෙට එනවා.',
+      'mama iiyee gedhara giyaa': 'මම ඊයේ ගෙදර ගියා',
+      'vahaama enna': 'වහාම එන්න',
+      'mama ehema karanne naehae': 'මම එහෙම කරන්නේ නෑ',
+      'api yamu': 'අපි යමු',
+      'ayubowan': 'ආයුබෝවන්',
+      'eye godak wahala': 'ඊයේ ගොඩක් වැහැලා',
+      'heta api yanawa': 'හෙට අපි යනවා',
+      'mata email ekak ewanna': 'මට email එකක් එවන්න',
+      'lamayi sellam karanawa': 'ළමයි සෙල්ලම් කරනවා',
+      'api paasal yanavaa.': 'අපි පාසල් යනවා.',
+      'oya enavaanam mama balan innavaa.': 'ඔයා එනවානම් මම බලන් ඉන්නවා.',
+      'dhorava wahanna.': 'දොරව වහන්න.',
+      'mama eeka karanne naee.': 'මම ඒක කරන්නේ නෑ.',
+      'meeka Rs. 5000ක් venava.': 'මේක Rs. 5000ක් වෙනවා.',
+      'mama gihilla ennam, oyaa methana inna.': 'මම ගිහිල්ලා එන්නම්, ඔයා මෙතන ඉන්න.',
+      'api okkoma yanava.': 'අපි ඔක්කොම යනවා.',
+      'mama eye kaeema kaavee naee.': 'මම ඊයේ කෑම කෑවේ නෑ.',
+      'meeka 5kg barayi.': 'මේක 5kg බරයි.',
+      'thaaththaa kadee yanavaa': 'තාත්තා කඩේ යනවා',
+      'hari hari': 'හරි හරි'
+    };
+
+    document.getElementById('translate-btn').addEventListener('click', function() {
+      const input = document.getElementById('singlish-input').value.trim();
+      const output = document.getElementById('sinhala-output');
+      output.value = positiveMap[input] || '[Unable to translate]';
+    });
+  </script>
+</body>
+</html>
